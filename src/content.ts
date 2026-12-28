@@ -11,11 +11,11 @@ export const profile = {
   hint: "Hover over me!",
   touch: "Drag to draw!",
   toggle: "Switch colors",
-  portrait: "Illustration of Swastik in glasses and a black overshirt",
+  portrait: "Ink drawing of Swastik in sunglasses giving a thumbs-up",
   home: "#home",
   projects: "#projects",
   footer: "#contact",
-  drawing: "photos/profile-ink.webp",
+  drawing: "photos/sunglasses-ink.webp",
   mark: "mark.svg",
 };
 export const contact = {
@@ -43,9 +43,9 @@ export const gallery = {
       height: 1672,
     },
     {
-      url: "photos/sunglasses-ink.webp",
-      alt: "Ink drawing of Swastik smiling in sunglasses",
-      caption: "Shades on",
+      url: "photos/profile-ink.webp",
+      alt: "Side profile of Swastik in glasses and a black overshirt",
+      caption: "In profile",
       width: 1086,
       height: 1448,
     },

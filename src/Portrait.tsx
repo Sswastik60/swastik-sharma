@@ -5,7 +5,7 @@ import { profile as p } from "./content";
 
 // Trace the ink print in its native 1086 × 1448 coordinates.
 const outline =
-  "M292 1040L304 988L331 898L345 791Q354 714 447 656L530 569L502 518Q442 538 433 504L409 414Q372 426 357 380Q352 352 397 345L390 313Q361 307 372 277Q340 269 349 236L373 230Q352 181 477 167Q563 119 666 156L680 173Q741 166 763 239Q791 308 751 346Q749 387 727 408L692 481L685 506Q723 501 755 552L893 613Q1026 664 1029 939L1042 1040Z";
+  "M137 1470L90 1320L103 1137L137 1037Q147 1004 195 963L398 797L470 747L505 735L507 719Q456 708 449 638Q420 608 429 585L400 553L398 518Q339 458 391 411Q370 331 492 286L550 249Q619 182 685 240L692 265Q749 213 846 316L865 342Q896 357 910 316Q927 335 916 357L936 347Q943 380 892 419L906 437Q883 471 850 479L851 526L907 542L904 568L880 631L848 644Q837 689 804 742L841 747Q853 715 916 742L913 779Q955 815 956 876L1001 1062Q1034 1064 1030 1099L1007 1161L1029 1196Q1069 1224 1053 1254L1048 1302L1021 1369Q1003 1420 930 1382L865 1328L866 1470Z";
 export function Portrait() {
   const root = useRef<HTMLDivElement>(null);
   const [ink, setInk] = useState(false);
@@ -17,8 +17,8 @@ export function Portrait() {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const touch = matchMedia("(pointer:coarse)").matches;
-        let x = 520,
-          y = 360,
+        let x = 690,
+          y = 610,
           tx = x,
           ty = y,
           r = 0,
@@ -41,12 +41,12 @@ export function Portrait() {
         const tick = (time: number) => {
           if (!visible || (!active && !touch && r < 0.1)) return;
           if (touch && !active) {
-            tx = 545 + Math.sin(time * 1.2) * 144;
-            ty = 405 + Math.cos(time * 0.9) * 216;
+            tx = 665 + Math.sin(time * 1.2) * 165;
+            ty = 725 + Math.cos(time * 0.9) * 260;
           }
           x += (tx - x) * 0.17;
           y += (ty - y) * 0.17;
-          r += ((active || touch ? 210 : 0) - r) * 0.12;
+          r += ((active || touch ? 255 : 0) - r) * 0.12;
           const points = Array.from({ length: 56 }, (_, i) => {
             const a = (i * Math.PI) / 28;
             const d =
@@ -92,7 +92,7 @@ export function Portrait() {
     <div ref={root} className={"portrait" + (ink ? " show-ink" : "")}>
       <svg
         className="face"
-        viewBox="80 -20 986 986"
+        viewBox="-54 36 1412 1412"
         role="img"
         aria-label={p.portrait}
       >
@@ -120,7 +120,7 @@ export function Portrait() {
             x="0"
             y="0"
             width="1086"
-            height="1000"
+            height="1448"
           >
             <path id="blob" fill="white" filter="url(#soft)" />
           </mask>
@@ -130,13 +130,13 @@ export function Portrait() {
           />
         </defs>
         <use href="#print" className="rays" filter="url(#chalk-rays)" />
-        <use href="#star" x="152" y="418" />
+        <use href="#star" x="175" y="177" />
         <use
           href="#star"
-          transform="translate(906 506) scale(.9)"
+          transform="translate(1008 662) scale(1.2)"
           fill="var(--ink)"
         />
-        <use href="#star" transform="translate(953 469) scale(.55)" />
+        <use href="#star" transform="translate(1061 613) scale(.65)" />
         <path d={outline} className="halo" />
         <g clipPath="url(#cut)">
           <use href="#print" />

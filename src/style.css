@@ -205,15 +205,16 @@ h1 b {
   touch-action: pan-y;
 }
 .rays {
-  transform-origin: 560px 360px;
+  transform-origin: 660px 570px;
+  transform: translateY(18px) scale(1.08, 0.93);
   animation: wiggle 2.6s ease-in-out infinite alternate;
 }
 @keyframes wiggle {
   from {
-    transform: rotate(-2deg) scale(0.98);
+    transform: translateY(18px) rotate(-2deg) scale(1.05, 0.92);
   }
   to {
-    transform: rotate(2deg) scale(1.04);
+    transform: translateY(18px) rotate(2deg) scale(1.11, 0.94);
   }
 }
 .halo {
@@ -224,7 +225,7 @@ h1 b {
 }
 .hint {
   position: absolute;
-  left: 104%;
+  left: 96%;
   top: 53%;
   width: max-content;
   rotate: 6deg;
@@ -295,14 +296,14 @@ h1 b {
   }
   .hint {
     left: 0;
-    top: 62%;
+    top: 53%;
     font-size: clamp(19px, 4.5vw, 30px);
     rotate: -8deg;
   }
   .hint svg {
     transform: scaleX(-1);
-    margin: 0 0 0 45%;
-    width: 2.5em;
+    margin: 0 0 0 25%;
+    width: 2.2em;
   }
 }
 @media (max-width: 540px) {
