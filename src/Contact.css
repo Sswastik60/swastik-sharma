@@ -25,13 +25,10 @@
   letter-spacing: -0.04em;
 }
 .reach img {
-  width: clamp(236px, 26vw, 510px);
+  width: clamp(224px, 20vw, 390px);
   height: auto;
-  aspect-ratio: 4/5;
-  object-fit: cover;
-  object-position: center center;
   border: 10px solid var(--chalk);
-  border-radius: 52% 46% 49% 45%;
+  border-radius: 46% 46% 10% 10% / 24% 24% 6% 6%;
   rotate: -5deg;
   outline: 3px solid var(--ink);
   box-shadow: 9px 10px var(--signal);
@@ -104,7 +101,7 @@
   .reach img {
     grid-column: 1/-1;
     grid-row: 1;
-    width: 54vw;
+    width: min(52vw, 270px);
   }
   .mail .button {
     font-size: 16px;

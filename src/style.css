@@ -205,12 +205,7 @@ h1 b {
   touch-action: pan-y;
 }
 .rays {
-  stroke: var(--chalk);
-  stroke-width: 12;
-  fill: none;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  transform-origin: 440px 280px;
+  transform-origin: 560px 360px;
   animation: wiggle 2.6s ease-in-out infinite alternate;
 }
 @keyframes wiggle {
@@ -248,6 +243,9 @@ h1 b {
 .touch,
 .toggle {
   display: none;
+}
+.ink {
+  filter: hue-rotate(-27deg) saturate(1.4);
 }
 .show-ink .ink {
   mask: none;

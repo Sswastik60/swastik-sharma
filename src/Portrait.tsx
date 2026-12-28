@@ -3,9 +3,9 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { profile as p } from "./content";
 
-// A shared silhouette keeps both illustrations registered.
+// Trace the ink print in its native 1086 × 1448 coordinates.
 const outline =
-  "M268 795L274 669Q281 631 295 611Q306 520 357 495L401 433L391 404Q342 418 335 394L313 311Q286 326 286 283Q286 267 309 260Q307 243 315 226Q277 182 324 152Q349 91 454 109C550 112 586 200 536 342L520 347L521 362Q550 348 568 386L684 440Q777 486 799 786Z M309 266Q280 272 298 310L310 307Z";
+  "M292 1040L304 988L331 898L345 791Q354 714 447 656L530 569L502 518Q442 538 433 504L409 414Q372 426 357 380Q352 352 397 345L390 313Q361 307 372 277Q340 269 349 236L373 230Q352 181 477 167Q563 119 666 156L680 173Q741 166 763 239Q791 308 751 346Q749 387 727 408L692 481L685 506Q723 501 755 552L893 613Q1026 664 1029 939L1042 1040Z";
 export function Portrait() {
   const root = useRef<HTMLDivElement>(null);
   const [ink, setInk] = useState(false);
@@ -17,8 +17,8 @@ export function Portrait() {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const touch = matchMedia("(pointer:coarse)").matches;
-        let x = 400,
-          y = 290,
+        let x = 520,
+          y = 360,
           tx = x,
           ty = y,
           r = 0,
@@ -41,12 +41,12 @@ export function Portrait() {
         const tick = (time: number) => {
           if (!visible || (!active && !touch && r < 0.1)) return;
           if (touch && !active) {
-            tx = 424 + Math.sin(time * 1.2) * 108;
-            ty = 310 + Math.cos(time * 0.9) * 165;
+            tx = 545 + Math.sin(time * 1.2) * 144;
+            ty = 405 + Math.cos(time * 0.9) * 216;
           }
           x += (tx - x) * 0.17;
           y += (ty - y) * 0.17;
-          r += ((active || touch ? 160 : 0) - r) * 0.12;
+          r += ((active || touch ? 210 : 0) - r) * 0.12;
           const points = Array.from({ length: 56 }, (_, i) => {
             const a = (i * Math.PI) / 28;
             const d =
@@ -92,14 +92,25 @@ export function Portrait() {
     <div ref={root} className={"portrait" + (ink ? " show-ink" : "")}>
       <svg
         className="face"
-        viewBox="70 0 740 740"
+        viewBox="80 -20 986 986"
         role="img"
         aria-label={p.portrait}
       >
         <defs>
+          <image id="print" href={p.drawing} width="1086" height="1448" />
           <clipPath id="cut">
-            <path clipRule="evenodd" d={outline} />
+            <path d={outline} />
           </clipPath>
+          {/* Chalk has more blue than the yellow paper. Isolate the original
+              white marks so they can wiggle independently of the drawing. */}
+          <filter id="chalk-rays" colorInterpolationFilters="sRGB">
+            <feColorMatrix
+              values="1 0 0 0 0
+                                   0 1 0 0 0
+                                   0 0 1 0 0
+                                   0 0 2.6 0 -1.45"
+            />
+          </filter>
           <filter id="soft">
             <feGaussianBlur stdDeviation="7" />
           </filter>
@@ -108,8 +119,8 @@ export function Portrait() {
             maskUnits="userSpaceOnUse"
             x="0"
             y="0"
-            width="864"
-            height="800"
+            width="1086"
+            height="1000"
           >
             <path id="blob" fill="white" filter="url(#soft)" />
           </mask>
@@ -118,26 +129,18 @@ export function Portrait() {
             d="M0 -34Q4 -4 28 0Q4 3 0 34Q-6 3 -28 0Q-3 -6 0 -34"
           />
         </defs>
-        <g className="rays">
-          <path d="M248 195l-34 -21 -10 15 -42 -26M301 112l-23 -33 -14 9 -25 -39M535 91l17 -32 17 10 23 -40M611 164l34 -27 11 15 43 -28M617 273l30 -8 5 14 45 -8" />
-        </g>
-        <use href="#star" x="180" y="370" />
+        <use href="#print" className="rays" filter="url(#chalk-rays)" />
+        <use href="#star" x="152" y="418" />
         <use
           href="#star"
-          transform="translate(689 361) scale(.8)"
+          transform="translate(906 506) scale(.9)"
           fill="var(--ink)"
         />
-        <use href="#star" transform="translate(730 327) scale(.45)" />
-        <path d={outline.split(" M")[0]} className="halo" />
+        <use href="#star" transform="translate(953 469) scale(.55)" />
+        <path d={outline} className="halo" />
         <g clipPath="url(#cut)">
-          <image href={p.drawing} width="864" height="1152" />
-          <image
-            className="ink"
-            href={p.paint}
-            width="864"
-            height="1152"
-            mask="url(#reveal)"
-          />
+          <use href="#print" />
+          <use href="#print" className="ink" mask="url(#reveal)" />
         </g>
       </svg>
       <button className="hint" aria-pressed={ink} onClick={() => setInk(!ink)}>

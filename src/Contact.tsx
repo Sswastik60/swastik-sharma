@@ -30,8 +30,8 @@ export function Contact() {
           loading="lazy"
           src={c.portrait}
           alt={c.alt}
-          width="900"
-          height="1125"
+          width="907"
+          height="1735"
         />
         <div className="mail">
           {hasEmail ? (
