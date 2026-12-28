@@ -16,7 +16,7 @@
   justify-self: start;
   white-space: nowrap;
   color: var(--chalk);
-  opacity: 0.5;
+  opacity: 0.32;
   letter-spacing: -0.06em;
 }
 .signature {
@@ -30,10 +30,10 @@
   overflow: visible;
 }
 .groups {
+  --badge: clamp(48px, 5.35vw, 98px);
   display: flex;
-  gap: 5vw;
+  gap: min(4.5vw, 94px);
   justify-content: center;
-  flex-wrap: wrap;
   margin: 9vh auto 0;
   padding: 0 var(--edge);
 }
@@ -44,40 +44,88 @@
 }
 .stickers {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  gap: clamp(9px, 0.95vw, 18px);
   padding: 0;
   margin: 22px 0 0;
   list-style: none;
 }
-.stickers li {
-  font: 800 clamp(20px, 2.05vw, 40px)/1 var(--heading);
-  letter-spacing: -0.04em;
-  rotate: -5deg;
-  padding: 0.48em 0.65em;
-  border: 2px solid var(--ink);
-  border-radius: 0.55em;
+.skill {
+  position: relative;
+  display: block;
+  width: var(--badge);
+  border-radius: 25%;
+  -webkit-tap-highlight-color: transparent;
+}
+.skill img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--chalk);
+  border: clamp(2px, 0.24vw, 5px) solid var(--chalk);
+  border-radius: inherit;
   box-shadow: 3px 4px var(--cocoa);
+  rotate: -4deg;
+  transition:
+    rotate 0.24s ease,
+    border-color 0.2s;
+}
+.stickers li:nth-child(even) img {
+  rotate: 4deg;
+}
+.stickers li:nth-child(3n) img {
+  rotate: -1deg;
+}
+.stickers .skill[data-active="true"] img {
+  rotate: 0deg;
+  border-color: var(--paper);
+}
+.skill[data-active="true"] {
+  z-index: 1;
+}
+.skill span {
+  position: absolute;
+  top: calc(100% + 11px);
+  left: 50%;
+  translate: -50% 4px;
+  font: 800 16px/1.2 var(--heading);
+  padding: 4px 9px;
   color: var(--ink);
   background: var(--paper);
+  border-radius: 6px;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    translate 0.18s ease-out,
+    opacity 0.18s;
 }
-.stickers li:nth-child(even),
-.groups > div:nth-child(2) li:first-child {
-  background: var(--peach);
-  rotate: 5deg;
-}
-.stickers li:nth-child(3n),
-.groups > div:last-child li {
-  background: var(--chalk);
-  rotate: -2deg;
+.skill[data-active="true"] span {
+  opacity: 1;
+  translate: -50% 0;
 }
 @media (max-width: 960px) {
   .groups {
+    --badge: clamp(44px, 12.5vw, 76px);
     display: grid;
-    gap: 35px;
+    gap: 48px;
+  }
+  .groups h3 {
+    text-align: center;
+  }
+  .stickers {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: clamp(8px, 2.2vw, 16px);
+    margin-top: 16px;
   }
   .marquee {
     font-size: 32vw;
+  }
+}
+@media (max-width: 345px) {
+  .stickers {
+    max-width: 220px;
+    margin-inline: auto;
+    row-gap: 43px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -55,8 +55,8 @@ export function Contact() {
       <div className="ribbon">
         {[0, 1, 2, 3].map((i) => (
           <div aria-hidden={i !== 0} key={i}>
-            {tech.map((item) => (
-              <span key={item}>{item}</span>
+            {tech.map(({ name }) => (
+              <span key={name}>{name}</span>
             ))}
           </div>
         ))}

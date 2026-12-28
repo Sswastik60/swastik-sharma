@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
+import { LazyMotion, MotionConfig } from "framer-motion";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import "./style.css";
@@ -16,6 +17,7 @@ import { Learning } from "./Learning";
 import { Skills } from "./Skills";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
+const loadMotion = () => import("./motion").then((module) => module.default);
 function App() {
   const scope = useRef<HTMLDivElement>(null);
   useGSAP(
@@ -26,6 +28,16 @@ function App() {
         const tick = (time: number) => lenis.raf(time * 1000);
         lenis.on("scroll", ScrollTrigger.update);
         gsap.ticker.add(tick);
+        gsap
+          .timeline({ defaults: { ease: "power3.out", duration: 0.72 } })
+          .from(".hero h1", { y: 18 })
+          .from(
+            ".hero h1 svg",
+            { scaleX: 0, transformOrigin: "left", duration: 0.5 },
+            0.16,
+          )
+          .from(".hero p", { y: 14, opacity: 0 }, 0.1)
+          .from(".work, .hint", { y: 14, opacity: 0, stagger: 0.08 }, 0.24);
         return () => {
           gsap.ticker.remove(tick);
           lenis.destroy();
@@ -106,6 +118,10 @@ function App() {
 }
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    <MotionConfig reducedMotion="user">
+      <LazyMotion features={loadMotion} strict>
+        <App />
+      </LazyMotion>
+    </MotionConfig>
   </StrictMode>,
 );

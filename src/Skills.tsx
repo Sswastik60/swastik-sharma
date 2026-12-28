@@ -1,4 +1,5 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import * as m from "framer-motion/m";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { skills, profile } from "./content";
@@ -6,6 +7,16 @@ import "./Skills.css";
 
 export function Skills() {
   const root = useRef<HTMLElement>(null);
+  const [active, setActive] = useState<string | null>(null);
+  useEffect(() => {
+    if (!active) return;
+    function dismiss(event: KeyboardEvent) {
+      if (event.key === "Escape") setActive(null);
+    }
+    window.addEventListener("keydown", dismiss);
+    return () => window.removeEventListener("keydown", dismiss);
+  }, [active]);
+
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -14,7 +25,7 @@ export function Skills() {
           trigger: root.current,
           start: "top bottom",
           end: "bottom top",
-          scrub: true,
+          scrub: 0.35,
         };
         gsap.to(".marquee", {
           xPercent: -32,
@@ -26,12 +37,17 @@ export function Skills() {
           ease: "none",
           scrollTrigger: { ...trigger, start: "top 78%", end: "top 12%" },
         });
-        gsap.from(".stickers li", {
-          scale: 0.65,
-          rotation: -12,
-          stagger: 0.05,
-          ease: "back.out(2)",
-          scrollTrigger: { trigger: ".stickers", start: "top 95%" },
+        root.current!.querySelectorAll(".stickers").forEach((list) => {
+          gsap.from(list.children, {
+            y: 28,
+            opacity: 0,
+            scale: 0.8,
+            rotation: (i) => (i % 2 ? 10 : -10),
+            duration: 0.65,
+            stagger: 0.065,
+            ease: "back.out(1.35)",
+            scrollTrigger: { trigger: list, start: "top 95%", once: true },
+          });
         });
       });
       return () => mm.revert();
@@ -80,8 +96,44 @@ export function Skills() {
           <div key={group.title}>
             <h3>{group.title}</h3>
             <ul className="stickers">
-              {group.items.map((item) => (
-                <li key={item}>{item}</li>
+              {group.items.map(({ name, icon }) => (
+                <li key={name}>
+                  <m.button
+                    type="button"
+                    className="skill"
+                    data-active={active === name}
+                    onHoverStart={() => setActive(name)}
+                    onHoverEnd={() => setActive(null)}
+                    onFocus={() => setActive(name)}
+                    onBlur={() => setActive(null)}
+                    onClick={(event) => {
+                      event.currentTarget.focus({ preventScroll: true });
+                      setActive(name);
+                    }}
+                    whileTap={{ scale: 0.93 }}
+                  >
+                    <m.img
+                      src={icon}
+                      alt={name}
+                      width="80"
+                      height="80"
+                      loading="lazy"
+                      fetchPriority="low"
+                      draggable={false}
+                      animate={
+                        active === name
+                          ? { y: -8, scale: 1.12 }
+                          : { y: 0, scale: 1 }
+                      }
+                      transition={{
+                        type: "spring",
+                        stiffness: 400,
+                        damping: 24,
+                      }}
+                    />
+                    <span aria-hidden>{name}</span>
+                  </m.button>
+                </li>
               ))}
             </ul>
           </div>

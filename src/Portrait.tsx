@@ -9,6 +9,10 @@ const outline =
 export function Portrait() {
   const root = useRef<HTMLDivElement>(null);
   const [ink, setInk] = useState(false);
+  // SVG images have no srcset. Reuse the source preloaded for this viewport.
+  const [drawing] = useState(() =>
+    matchMedia("(width <= 540px)").matches ? p.mobileDrawing : p.drawing,
+  );
   useGSAP(
     () => {
       const el = root.current!,
@@ -97,7 +101,7 @@ export function Portrait() {
         aria-label={p.portrait}
       >
         <defs>
-          <image id="print" href={p.drawing} width="1086" height="1448" />
+          <image id="print" href={drawing} width="1086" height="1448" />
           <clipPath id="cut">
             <path d={outline} />
           </clipPath>

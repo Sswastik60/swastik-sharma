@@ -3,8 +3,16 @@
   padding: 110px 0 84px;
   overflow: clip;
 }
-#projects h2 {
+.project-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin: 0 var(--edge) 42px;
+}
+.project-progress {
+  display: none;
+}
+#projects h2 {
   font-size: clamp(42px, 7vw, 110px);
 }
 .track {
@@ -28,15 +36,44 @@ article:nth-child(even) {
   rotate: 1deg;
   background: var(--paper);
 }
-article img {
-  border: 2px solid;
+.project-shot {
+  position: relative;
+  border-radius: 12px;
+  cursor: zoom-in;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+}
+.project-shot img {
   display: block;
   border-radius: 10px;
   width: 100%;
   height: auto;
-  aspect-ratio: 1.85;
-  object-fit: cover;
-  object-position: top;
+  aspect-ratio: 2.25;
+  object-fit: contain;
+}
+.project-shot svg {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  padding: 4px;
+  position: absolute;
+  right: 10px;
+  bottom: -12px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  border: 2px solid;
+  box-shadow: 2px 2px var(--ink);
+  background: var(--chalk);
+  transition:
+    rotate 0.25s ease,
+    background-color 0.2s;
+}
+.project-shot:is(:hover, :focus-visible) svg {
+  rotate: 10deg;
+  background: var(--paper);
 }
 article h3 {
   font-size: clamp(28px, 3vw, 52px);
@@ -59,9 +96,72 @@ article strong {
 .links a {
   font-weight: 800;
   border-bottom: 2px solid var(--signal);
+  transition:
+    translate 0.2s,
+    color 0.2s;
 }
 .links a:hover {
+  translate: 0 -3px;
   color: var(--cocoa);
+}
+html:has(.project-preview[open]) {
+  overflow: clip;
+}
+.project-preview {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 3vw;
+  color: var(--ink);
+  border: 0;
+  background: color-mix(in srgb, var(--ink) 84%, transparent);
+  cursor: zoom-out;
+}
+.project-preview[open] {
+  display: grid;
+  place-items: center;
+}
+.project-preview::backdrop {
+  background: transparent;
+}
+.preview-paper {
+  padding: 0 clamp(10px, 1vw, 20px) clamp(10px, 1vw, 20px);
+  max-width: min(100%, 1920px);
+  background: var(--chalk);
+  border: 3px solid;
+  border-radius: 18px;
+  box-shadow: 6px 7px var(--ink);
+  cursor: auto;
+}
+.preview-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  font-size: clamp(22px, 2.25vw, 36px);
+}
+.preview-caption button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 2px solid;
+  border-radius: 50%;
+  font: 800 29px/1 var(--heading);
+  background: var(--paper);
+}
+.preview-paper img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(90dvh - 100px);
+  margin-inline: auto;
+  border-radius: 8px;
 }
 @media (min-width: 1000px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   #projects {
@@ -71,9 +171,25 @@ article strong {
     justify-content: center;
     padding: 92px 0 38px;
   }
+  .project-heading {
+    margin-bottom: 4svh;
+  }
   #projects h2 {
     font-size: min(7vw, 10svh);
-    margin-bottom: 4svh;
+  }
+  .project-progress {
+    display: block;
+    width: min(23vw, 400px);
+    height: 9px;
+    border-radius: 80% 40% 70% 30%;
+    rotate: -1deg;
+    background: color-mix(in srgb, var(--ink) 16%, transparent);
+  }
+  .project-progress span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--ink);
   }
   .track {
     display: flex;
@@ -82,14 +198,11 @@ article strong {
     position: relative;
   }
   article {
-    width: clamp(390px, 38vw, 640px);
+    width: clamp(390px, 39vw, min(690px, 77svh));
     padding: min(2vw, 2.4svh);
   }
-  article img {
-    height: min(29svh, 20vw, 340px);
-  }
   article h3 {
-    font-size: min(3.15vw, 4.7svh);
+    font-size: min(3.15vw, 4.7svh, 52px);
     margin-top: 2svh;
   }
 }

@@ -16,6 +16,7 @@ export const profile = {
   projects: "#projects",
   footer: "#contact",
   drawing: "photos/sunglasses-ink.webp",
+  mobileDrawing: "photos/sunglasses-mobile.webp",
   mark: "mark.svg",
 };
 export const contact = {
@@ -54,6 +55,8 @@ export const gallery = {
 };
 export const work = {
   heading: "Selected work",
+  preview: "Enlarge screenshot of",
+  close: "Close preview",
   source: "GitHub",
   live: "Live demo",
   pr: "Pull request #543",
@@ -63,7 +66,10 @@ export const work = {
       desc: "Turn a live page into an A/B/C test and compare how visitors respond.",
       tech: "Express · Flagsmith · Vite",
       image: "photos/firstrun.webp",
-      alt: "The FirstRun experiment workbench",
+      thumbnail: "photos/firstrun-card.webp",
+      alt: "FirstRun landing page with a glass prism over the title",
+      width: 1891,
+      height: 792,
       url: "https://github.com/Sswastik60/FirstRun",
       demo: "https://app-2b52-3001.prg1.zerops.app/studio",
     },
@@ -72,7 +78,10 @@ export const work = {
       desc: "A hackathon tool that reproduces flaky tests and checks fixes in isolation.",
       tech: "Node.js · Omega",
       image: "photos/flakeclinic.webp",
-      alt: "FlakeClinic scanning a repository",
+      thumbnail: "photos/flakeclinic-card.webp",
+      alt: "FlakeClinic homepage with a green glass cross and the headline “Flaky tests cured while you sleep.”",
+      width: 1908,
+      height: 842,
       url: "https://github.com/Sswastik60/flakeclinic-standalone",
       demo: "https://app-1ab4-5173.prg1.zerops.app",
     },
@@ -82,6 +91,8 @@ export const work = {
       tech: "Python · PySide6 · Playwright",
       image: "photos/python.webp",
       alt: "The automation scripts on GitHub",
+      width: 1050,
+      height: 624,
       url: "https://github.com/Sswastik60/uselessAutomations",
     },
     {
@@ -90,6 +101,8 @@ export const work = {
       tech: "JSON · Git · Merged contribution",
       image: "photos/gsoc.webp",
       alt: "My merged pull request in GSoC Organizations",
+      width: 1050,
+      height: 624,
       url: "https://github.com/rohanmalhotracodes/GSoC-Organizations/pull/543",
       contribution: true,
     },
@@ -107,8 +120,33 @@ export const learning = {
 export const skills = {
   heading: "My skills",
   groups: [
-    { title: "Languages", items: ["C", "C++", "Java", "Python"] },
-    { title: "Web", items: ["HTML", "CSS", "JavaScript"] },
-    { title: "Tools", items: ["Git"] },
+    {
+      title: "Languages",
+      items: [
+        { name: "C", icon: "icons/c.svg" },
+        { name: "C++", icon: "icons/cpp.svg" },
+        { name: "Java", icon: "icons/java.svg" },
+        { name: "Python", icon: "icons/python.svg" },
+      ],
+    },
+    {
+      title: "Web",
+      items: [
+        { name: "HTML", icon: "icons/html.svg" },
+        { name: "CSS", icon: "icons/css.svg" },
+        { name: "JavaScript", icon: "icons/javascript.svg" },
+        { name: "React", icon: "icons/react.svg" },
+        { name: "Node.js", icon: "icons/nodejs.svg" },
+        { name: "Express", icon: "icons/expressjs.svg" },
+      ],
+    },
+    {
+      title: "Tools",
+      items: [
+        { name: "Git", icon: "icons/git.svg" },
+        { name: "GitHub", icon: "icons/github.svg" },
+        { name: "Postman", icon: "icons/postman.svg" },
+      ],
+    },
   ],
 };
