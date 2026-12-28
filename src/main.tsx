@@ -1,4 +1,4 @@
-import { StrictMode, useRef } from "react";
+import { StrictMode, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -13,6 +13,7 @@ import { Portrait } from "./Portrait";
 import { Contact } from "./Contact";
 import { Gallery } from "./Gallery";
 import { Projects } from "./Projects";
+import { Certifications } from "./Certifications";
 import { Learning } from "./Learning";
 import { Skills } from "./Skills";
 
@@ -20,6 +21,20 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 const loadMotion = () => import("./motion").then((module) => module.default);
 function App() {
   const scope = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // React mounts the sections after the browser's first fragment lookup.
+    const section = document.getElementById(location.hash.slice(1));
+    if (!section?.matches("section")) return;
+    let active = true;
+    document.fonts.ready.then(() => {
+      if (!active || location.hash !== "#" + section.id) return;
+      ScrollTrigger.refresh();
+      section.scrollIntoView({ behavior: "instant" });
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -110,6 +125,7 @@ function App() {
         <Skills />
         <Learning />
         <Projects />
+        <Certifications />
         <Gallery />
         <Contact />
       </main>

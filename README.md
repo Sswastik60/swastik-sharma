@@ -8,4 +8,6 @@ Edit copy, project links and contact details in `src/content.ts`. The email and 
 
 The SVG badges in `public/icons` come from [Skill Icons](https://github.com/tandpfun/skill-icons) via Iconify. Their MIT license is included in that folder. A project's optional `thumbnail` loads on its card. Its full-size `image` opens in the preview.
 
+The Certifications section uses Embla to scroll automatically while in view. Add each certificate's full image and smaller card preview to `public/certificates`, then add its entry in `certifications.items` in `src/content.ts`. Dates refer to the event month. The row supports touch, keyboard controls, and reduced motion.
+
 Pushes to main deploy the contents of dist to GitHub Pages. The repository path is set in `vite.config.ts`.

@@ -104,65 +104,6 @@ article strong {
   translate: 0 -3px;
   color: var(--cocoa);
 }
-html:has(.project-preview[open]) {
-  overflow: clip;
-}
-.project-preview {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  max-height: none;
-  margin: 0;
-  padding: 3vw;
-  color: var(--ink);
-  border: 0;
-  background: color-mix(in srgb, var(--ink) 84%, transparent);
-  cursor: zoom-out;
-}
-.project-preview[open] {
-  display: grid;
-  place-items: center;
-}
-.project-preview::backdrop {
-  background: transparent;
-}
-.preview-paper {
-  padding: 0 clamp(10px, 1vw, 20px) clamp(10px, 1vw, 20px);
-  max-width: min(100%, 1920px);
-  background: var(--chalk);
-  border: 3px solid;
-  border-radius: 18px;
-  box-shadow: 6px 7px var(--ink);
-  cursor: auto;
-}
-.preview-caption {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 0;
-  font-size: clamp(22px, 2.25vw, 36px);
-}
-.preview-caption button {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border: 2px solid;
-  border-radius: 50%;
-  font: 800 29px/1 var(--heading);
-  background: var(--paper);
-}
-.preview-paper img {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: calc(90dvh - 100px);
-  margin-inline: auto;
-  border-radius: 8px;
-}
 @media (min-width: 1000px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   #projects {
     height: 100svh;

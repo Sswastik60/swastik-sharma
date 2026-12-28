@@ -53,10 +53,60 @@ export const gallery = {
   ],
   hobbies: ["[HOBBY]", "[HOBBY]", "[HOBBY]"],
 };
+export const previewLabels = {
+  close: "Close preview",
+  original: "Open full-size image in a new tab",
+};
+export const certifications = {
+  heading: "Certifications",
+  previous: "Previous certificate",
+  next: "Next certificate",
+  pause: "Pause",
+  play: "Play",
+  preview: "View participation certificate for",
+  items: [
+    {
+      name: "Night Shift",
+      date: "Dec 2026",
+      image: "certificates/night-shift.webp",
+      thumbnail: "certificates/night-shift-card.webp",
+      alt: "WeMakeDevs certificate of participation for Swastik Sharma in Night Shift, 17–23 December 2026.",
+      width: 2000,
+      height: 1414,
+    },
+    {
+      name: "Toggle Wars",
+      date: "Nov 2026",
+      image: "certificates/toggle-wars.webp",
+      thumbnail: "certificates/toggle-wars-card.webp",
+      alt: "WeMakeDevs certificate of participation for Swastik Sharma in Toggle Wars, the Flagsmith Experimentation Hackathon, 26–29 November 2026.",
+      width: 2000,
+      height: 1414,
+    },
+    {
+      name: "Scrape-Verse",
+      team: "Team Sentinels",
+      date: "Aug 2026",
+      image: "certificates/scrape-verse.webp",
+      thumbnail: "certificates/scrape-verse-card.webp",
+      alt: "WeMakeDevs certificate of participation for Team Sentinels in Scrape-Verse, 17–23 August 2026.",
+      width: 2000,
+      height: 1125,
+    },
+    {
+      name: "Zerops Challenge",
+      date: "Aug 2026",
+      image: "certificates/zerops.webp",
+      thumbnail: "certificates/zerops-card.webp",
+      alt: "WeMakeDevs certificate of participation for Sswastik in Zerops Challenge, 8–9 August 2026.",
+      width: 2000,
+      height: 1125,
+    },
+  ],
+};
 export const work = {
   heading: "Selected work",
   preview: "Enlarge screenshot of",
-  close: "Close preview",
   source: "GitHub",
   live: "Live demo",
   pr: "Pull request #543",

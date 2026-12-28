@@ -1,67 +1,13 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import * as m from "framer-motion/m";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
+import { ImagePreview } from "./ImagePreview";
 import { work } from "./content";
 import "./Projects.css";
 
 type Project = (typeof work.items)[number];
-
-function ScreenshotPreview({
-  project,
-  close,
-}: {
-  project: Project;
-  close: () => void;
-}) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  useLayoutEffect(() => {
-    const viewer = dialog.current!;
-    viewer.showModal();
-    return () => viewer.close();
-  }, []);
-  return (
-    <m.dialog
-      className="project-preview"
-      ref={dialog}
-      data-lenis-prevent
-      aria-labelledby="preview-title"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.18 }}
-      onCancel={(event) => {
-        event.preventDefault();
-        close();
-      }}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) close();
-      }}
-    >
-      <m.div
-        className="preview-paper"
-        initial={{ scale: 0.94, y: 18 }}
-        animate={{ scale: 1, y: 0 }}
-        exit={{ scale: 0.97, y: 8 }}
-        transition={{ type: "spring", stiffness: 380, damping: 34 }}
-      >
-        <div className="preview-caption">
-          <h3 id="preview-title">{project.name}</h3>
-          <button type="button" aria-label={work.close} onClick={close}>
-            ×
-          </button>
-        </div>
-        <img
-          src={project.image}
-          width={project.width}
-          height={project.height}
-          alt={project.alt}
-        />
-      </m.div>
-    </m.dialog>
-  );
-}
 
 export function Projects() {
   const root = useRef<HTMLElement>(null);
@@ -214,7 +160,7 @@ export function Projects() {
       </div>
       <AnimatePresence>
         {preview && (
-          <ScreenshotPreview project={preview} close={() => setPreview(null)} />
+          <ImagePreview item={preview} close={() => setPreview(null)} />
         )}
       </AnimatePresence>
     </section>
