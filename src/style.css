@@ -1,0 +1,356 @@
+@font-face {
+  font-family: Bricolage;
+  src: url("@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Figtree;
+  src: url("@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Caveat;
+  src: url("@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  --paper: #f6d77e;
+  --ink: #1c1714;
+  --cocoa: #7f503e;
+  --peach: #e3a684;
+  --chalk: #fffdf6;
+  --signal: #d9482b;
+  --heading: Bricolage, Arial, sans-serif;
+  --script: Caveat, cursive;
+  --edge: 5vw;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+body {
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    550 18px/1.4 Figtree,
+    sans-serif;
+}
+body:after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--chalk);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 9px var(--ink) !important;
+}
+header,
+.brand,
+.button {
+  display: flex;
+  align-items: center;
+}
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 5;
+  justify-content: space-between;
+  padding: clamp(16px, 3vh, 34px) var(--edge);
+  pointer-events: none;
+}
+header a {
+  pointer-events: auto;
+}
+.brand {
+  font: 800 clamp(18px, 2vw, 34px)/1 var(--heading);
+  letter-spacing: -0.055em;
+  gap: 0.3em;
+  background: var(--paper);
+  border-radius: 50px;
+  padding: 0.25em 0.45em 0.25em 0.22em;
+  margin-left: -0.22em;
+}
+.brand img {
+  width: 1.16em;
+  height: auto;
+}
+.button {
+  width: max-content;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: clamp(16px, 1.42vw, 24px);
+  line-height: 1;
+  padding: 0.73em 1.13em;
+  gap: 0.55em;
+  border: 2.5px solid var(--ink);
+  border-radius: 50px;
+  box-shadow: 3px 4px var(--ink);
+  background: var(--chalk);
+  transition: translate 0.2s;
+}
+.button span {
+  font: 700 1.2em/1 Arial;
+}
+.button:hover {
+  translate: 0 -4px;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  min-height: max(100svh, 650px);
+  padding-top: max(102px, 12svh);
+}
+.contours {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  stroke: var(--cocoa);
+  stroke-width: 2;
+  opacity: 0.14;
+  fill: none;
+}
+h1,
+h2,
+h3 {
+  font: 800 1em/0.98 var(--heading);
+  letter-spacing: -0.065em;
+}
+h1 {
+  font-size: min(11.1vw, 17svh);
+  margin: auto 0 0.19em;
+}
+h1 span {
+  position: relative;
+}
+h1 svg {
+  position: absolute;
+  bottom: -0.017em;
+  width: 100%;
+  left: 0;
+  fill: var(--signal);
+}
+h1 b {
+  color: var(--signal);
+  font-weight: inherit;
+}
+.hero p {
+  font-size: clamp(18px, min(2.16vw, 3.6svh), 38px);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  padding: 0 14px;
+}
+.stage {
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  margin: auto 0 0;
+}
+.dark {
+  background: var(--ink);
+  color: var(--chalk);
+  box-shadow: 4px 5px var(--signal);
+}
+.work {
+  position: absolute;
+  right: calc(50% + min(21vw, 31svh));
+  bottom: 33%;
+  rotate: -5deg;
+  z-index: 2;
+  font-size: clamp(17px, 1.7vw, 30px);
+}
+.portrait {
+  position: relative;
+  width: min(49vw, max(53svh, 350px));
+  margin-top: 2svh;
+}
+.face {
+  width: 100%;
+  display: block;
+  fill: var(--signal);
+  touch-action: pan-y;
+}
+.rays {
+  stroke: var(--chalk);
+  stroke-width: 12;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transform-origin: 440px 280px;
+  animation: wiggle 2.6s ease-in-out infinite alternate;
+}
+@keyframes wiggle {
+  from {
+    transform: rotate(-2deg) scale(0.98);
+  }
+  to {
+    transform: rotate(2deg) scale(1.04);
+  }
+}
+.halo {
+  stroke: var(--chalk);
+  stroke-linejoin: round;
+  stroke-width: 28;
+  fill: var(--chalk);
+}
+.hint {
+  position: absolute;
+  left: 104%;
+  top: 53%;
+  width: max-content;
+  rotate: 6deg;
+  font: 700 clamp(23px, 2.45vw, 44px)/1 var(--script);
+  color: var(--cocoa);
+}
+.hint svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  width: 3.7em;
+  margin: 0.2em 0 0 -1.9em;
+}
+.touch,
+.toggle {
+  display: none;
+}
+.show-ink .ink {
+  mask: none;
+}
+@media (max-width: 440px) {
+  .hint .toggle {
+    max-width: 90px;
+  }
+}
+@media (pointer: coarse) {
+  .touch {
+    display: block;
+  }
+  .mouse {
+    display: none;
+  }
+}
+@media (max-width: 900px) and (orientation: portrait), (max-width: 700px) {
+  .hero {
+    padding-top: max(98px, 15svh);
+    min-height: max(100svh, 640px);
+  }
+  h1 {
+    font-size: 12.4vw;
+  }
+  .hero p {
+    max-width: 94%;
+    margin: 0 auto;
+    font-size: clamp(18px, 3.6vw, 28px);
+  }
+  .stage {
+    padding-top: 82px;
+  }
+  .portrait {
+    width: min(82vw, 49svh);
+    margin-top: 1svh;
+  }
+  .work {
+    right: 50%;
+    translate: 50% 0;
+    bottom: auto;
+    top: 18px;
+    rotate: -3deg;
+  }
+  .work:hover {
+    translate: 50% -4px;
+  }
+  .hint {
+    left: 0;
+    top: 62%;
+    font-size: clamp(19px, 4.5vw, 30px);
+    rotate: -8deg;
+  }
+  .hint svg {
+    transform: scaleX(-1);
+    margin: 0 0 0 45%;
+    width: 2.5em;
+  }
+}
+@media (max-width: 540px) {
+  header {
+    padding: 16px 4vw;
+  }
+  header .button {
+    padding: 10px 13px;
+    gap: 6px;
+  }
+  h1 {
+    font-size: 13vw;
+    margin-bottom: 0.45em;
+  }
+  .hero p {
+    max-width: 330px;
+  }
+  .portrait {
+    width: min(94vw, 47svh);
+  }
+  .contours {
+    width: 130%;
+    left: -15%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .mouse,
+  .touch {
+    display: none;
+  }
+  .toggle {
+    display: block;
+  }
+  .hint {
+    font-size: 20px;
+  }
+  .ink {
+    visibility: hidden;
+  }
+  .show-ink .ink {
+    visibility: visible;
+  }
+}

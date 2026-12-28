@@ -1,0 +1,140 @@
+#contact {
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  gap: 44px;
+  padding-top: clamp(110px, 15svh, 220px);
+  min-height: 100svh;
+  text-align: center;
+}
+#contact h2 {
+  font-size: 9vw;
+  max-width: 96%;
+}
+.reach {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  width: 96%;
+  align-items: center;
+  gap: 4vw;
+  justify-items: center;
+  font: 800 clamp(22px, 2.3vw, 45px)/1.12 var(--heading);
+  letter-spacing: -0.04em;
+}
+.reach img {
+  width: clamp(236px, 26vw, 510px);
+  height: auto;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: center center;
+  border: 10px solid var(--chalk);
+  border-radius: 52% 46% 49% 45%;
+  rotate: -5deg;
+  outline: 3px solid var(--ink);
+  box-shadow: 9px 10px var(--signal);
+}
+.social,
+.mail {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  min-width: 0;
+}
+.mail a {
+  font-size: clamp(17px, 1.8vw, 40px);
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.reach span {
+  color: var(--cocoa);
+}
+.mail .button {
+  font:
+    800 18px Figtree,
+    sans-serif;
+}
+.mail button:disabled {
+  cursor: default;
+  color: var(--cocoa);
+  translate: none;
+}
+#contact a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+}
+.up {
+  font-weight: 800;
+}
+.ribbon {
+  background: var(--ink);
+  color: var(--chalk);
+  padding: 0.46em 0;
+  display: flex;
+  align-self: start;
+  font: 800 clamp(26px, 4vw, 78px)/1 var(--heading);
+  letter-spacing: -0.045em;
+}
+.ribbon div {
+  display: flex;
+  animation: slide 28s linear infinite;
+}
+.ribbon span:after {
+  content: "✳";
+  color: var(--paper);
+  padding: 0 0.65em;
+}
+@keyframes slide {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@media (max-width: 760px) {
+  #contact h2 {
+    font-size: 15vw;
+    text-wrap: balance;
+  }
+  .reach {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+    padding: 0 10px;
+  }
+  .reach img {
+    grid-column: 1/-1;
+    grid-row: 1;
+    width: 54vw;
+  }
+  .mail .button {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ribbon {
+    width: 100%;
+  }
+  .ribbon div {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px;
+  }
+  .ribbon div[aria-hidden="true"],
+  .ribbon span:after {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .social {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  .mail {
+    gap: 14px;
+  }
+  .mail a {
+    font-size: 20px;
+  }
+}

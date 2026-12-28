@@ -1,0 +1,90 @@
+#skills {
+  background: var(--ink);
+  color: var(--chalk);
+  overflow: hidden;
+  padding: clamp(96px, 14vh, 180px) 0 clamp(92px, 14vh, 180px);
+}
+.sign {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(170px, 21vw, 430px);
+}
+.marquee {
+  font: 700 20vw/0.95 var(--script);
+  width: max-content;
+  justify-self: start;
+  white-space: nowrap;
+  color: var(--chalk);
+  opacity: 0.5;
+  letter-spacing: -0.06em;
+}
+.signature {
+  pointer-events: none;
+  width: clamp(310px, 47vw, 900px);
+  position: absolute;
+  rotate: -9deg;
+  color: var(--paper);
+  fill: currentColor;
+  font: 700 168px var(--script);
+  overflow: visible;
+}
+.groups {
+  display: flex;
+  gap: 5vw;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 9vh auto 0;
+  padding: 0 var(--edge);
+}
+.groups h3 {
+  font: 700 clamp(26px, 2.6vw, 44px)/1 var(--script);
+  color: var(--peach);
+  letter-spacing: 0;
+}
+.stickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 22px 0 0;
+  list-style: none;
+}
+.stickers li {
+  font: 800 clamp(20px, 2.05vw, 40px)/1 var(--heading);
+  letter-spacing: -0.04em;
+  rotate: -5deg;
+  padding: 0.48em 0.65em;
+  border: 2px solid var(--ink);
+  border-radius: 0.55em;
+  box-shadow: 3px 4px var(--cocoa);
+  color: var(--ink);
+  background: var(--paper);
+}
+.stickers li:nth-child(even),
+.groups > div:nth-child(2) li:first-child {
+  background: var(--peach);
+  rotate: 5deg;
+}
+.stickers li:nth-child(3n),
+.groups > div:last-child li {
+  background: var(--chalk);
+  rotate: -2deg;
+}
+@media (max-width: 960px) {
+  .groups {
+    display: grid;
+    gap: 35px;
+  }
+  .marquee {
+    font-size: 32vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    justify-self: center;
+  }
+  .marquee span {
+    display: none;
+  }
+}
