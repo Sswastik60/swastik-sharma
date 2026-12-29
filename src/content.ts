@@ -1,5 +1,4 @@
 export const profile = {
-  title: "Swastik Sharma • CSE student & developer",
   summary:
     "Swastik Sharma’s portfolio. A second-year B.Tech CSE student building web experiments, developer tools and Python automations.",
   name: "Swastik Sharma",
@@ -15,7 +14,6 @@ export const profile = {
   footer: "#contact",
   drawing: "photos/sunglasses-ink.webp",
   mobileDrawing: "photos/sunglasses-mobile.webp",
-  mark: "mark.svg",
 };
 export const contact = {
   heading: "Let's build something.",

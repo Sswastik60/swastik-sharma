@@ -66,7 +66,6 @@ function App() {
     <div ref={scope}>
       <header>
         <a className="brand" href={p.home}>
-          <img alt="" width="32" height="32" src={p.mark} />
           {p.name}
         </a>
         <a className="button" href={p.footer}>

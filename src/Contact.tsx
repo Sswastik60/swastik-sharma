@@ -31,7 +31,7 @@ export function Contact() {
           src={c.portrait}
           alt={c.alt}
           width="907"
-          height="1735"
+          height="1734"
         />
         <div className="mail">
           {hasEmail ? (

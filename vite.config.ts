@@ -10,7 +10,7 @@ export default defineConfig({
       name: "metadata",
       transformIndexHtml(html) {
         return html
-          .replace("__TITLE__", profile.title)
+          .replace("__TITLE__", profile.name)
           .replace("__SUMMARY__", profile.summary);
       },
     },

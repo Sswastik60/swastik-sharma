@@ -92,15 +92,10 @@ header a {
 .brand {
   font: 800 clamp(18px, 2vw, 34px)/1 var(--heading);
   letter-spacing: -0.055em;
-  gap: 0.3em;
   background: var(--paper);
   border-radius: 50px;
-  padding: 0.25em 0.45em 0.25em 0.22em;
-  margin-left: -0.22em;
-}
-.brand img {
-  width: 1.16em;
-  height: auto;
+  padding: 0.25em 0.45em;
+  margin-left: -0.45em;
 }
 .button {
   width: max-content;
