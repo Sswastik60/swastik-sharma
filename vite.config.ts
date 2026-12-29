@@ -3,7 +3,7 @@ import react from "@vitejs/plugin-react";
 import { profile } from "./src/content.ts";
 
 export default defineConfig({
-  base: "/sunflower-portfolio/",
+  base: "/swastik-sharma/",
   plugins: [
     react(),
     {
