@@ -142,16 +142,6 @@ export const work = {
       demo: "https://app-1ab4-5173.prg1.zerops.app",
     },
     {
-      name: "Useless Automations",
-      desc: "Python scripts that switch desktop setups and fill out hackathon forms.",
-      tech: "Python · PySide6 · Playwright",
-      image: "photos/python.webp",
-      alt: "The automation scripts on GitHub",
-      width: 1050,
-      height: 624,
-      url: "https://github.com/Sswastik60/uselessAutomations",
-    },
-    {
       name: "Open-source fix",
       desc: "Updated Intel media repository links in the GSoC Organizations directory.",
       tech: "JSON · Git · Merged contribution",
