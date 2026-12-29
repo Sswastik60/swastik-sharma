@@ -52,10 +52,7 @@ export function Learning() {
           <li key={topic}>
             <span aria-hidden>0{i + 1}</span>
             <div>
-              <h3>
-                {topic}
-                {i === 0 && <small>{copy.languages}</small>}
-              </h3>
+              <h3>{topic}</h3>
               <i />
             </div>
           </li>

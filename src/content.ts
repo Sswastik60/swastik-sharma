@@ -155,11 +155,11 @@ export const work = {
 export const learning = {
   heading: "Learning now",
   items: [
-    "Data structures and algorithms",
-    "Full-stack web development",
+    "DSA",
+    "AI agents and orchestration",
+    "Multi-agent systems",
     "Open-source contribution",
   ],
-  languages: "C++ & Java",
 };
 export const skills = {
   heading: "My skills",

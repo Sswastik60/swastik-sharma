@@ -47,31 +47,18 @@ h2 {
   line-height: 1.12;
   padding: 0.1em 0;
 }
-#learning small {
-  display: inline-block;
-  color: var(--cocoa);
-  font: 700 max(21px, 0.65em) var(--script);
-  letter-spacing: 0;
-  rotate: -5deg;
-  margin-left: 1em;
-}
 #learning i {
   position: absolute;
   inset: 0;
   background: var(--signal);
   transform: translateX(102%);
 }
-#learning li:nth-child(2) i {
+#learning li:nth-child(even) i {
   background: var(--paper);
 }
 @media (max-width: 680px) {
   #learning {
     padding-inline: 5vw;
-  }
-  #learning small {
-    display: block;
-    margin: 8px 0 0;
-    rotate: none;
   }
   #learning h2 {
     font-size: 11.6vw;
