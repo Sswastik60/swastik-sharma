@@ -52,7 +52,7 @@ function App() {
             0.16,
           )
           .from(".hero p", { y: 14, opacity: 0 }, 0.1)
-          .from(".work, .hint", { y: 14, opacity: 0, stagger: 0.08 }, 0.24);
+          .from(".work", { y: 14, opacity: 0 }, 0.24);
         return () => {
           gsap.ticker.remove(tick);
           lenis.destroy();

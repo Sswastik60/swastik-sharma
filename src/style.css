@@ -223,46 +223,11 @@ h1 b {
   stroke-width: 28;
   fill: var(--chalk);
 }
-.hint {
-  position: absolute;
-  left: 96%;
-  top: 53%;
-  width: max-content;
-  rotate: 6deg;
-  font: 700 clamp(23px, 2.45vw, 44px)/1 var(--script);
-  color: var(--cocoa);
-}
-.hint svg {
-  display: block;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-  stroke-linecap: round;
-  width: 3.7em;
-  margin: 0.2em 0 0 -1.9em;
-}
-.touch,
-.toggle {
-  display: none;
-}
 .ink {
   filter: hue-rotate(-27deg) saturate(1.4);
 }
 .show-ink .ink {
   mask: none;
-}
-@media (max-width: 440px) {
-  .hint .toggle {
-    max-width: 90px;
-  }
-}
-@media (pointer: coarse) {
-  .touch {
-    display: block;
-  }
-  .mouse {
-    display: none;
-  }
 }
 @media (max-width: 900px) and (orientation: portrait), (max-width: 700px) {
   .hero {
@@ -294,17 +259,6 @@ h1 b {
   .work:hover {
     translate: 50% -4px;
   }
-  .hint {
-    left: 0;
-    top: 53%;
-    font-size: clamp(19px, 4.5vw, 30px);
-    rotate: -8deg;
-  }
-  .hint svg {
-    transform: scaleX(-1);
-    margin: 0 0 0 25%;
-    width: 2.2em;
-  }
 }
 @media (max-width: 540px) {
   header {
@@ -335,16 +289,6 @@ h1 b {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-  .mouse,
-  .touch {
-    display: none;
-  }
-  .toggle {
-    display: block;
-  }
-  .hint {
-    font-size: 20px;
   }
   .ink {
     visibility: hidden;

@@ -7,7 +7,7 @@ import { profile as p } from "./content";
 const outline =
   "M137 1470L90 1320L103 1137L137 1037Q147 1004 195 963L398 797L470 747L505 735L507 719Q456 708 449 638Q420 608 429 585L400 553L398 518Q339 458 391 411Q370 331 492 286L550 249Q619 182 685 240L692 265Q749 213 846 316L865 342Q896 357 910 316Q927 335 916 357L936 347Q943 380 892 419L906 437Q883 471 850 479L851 526L907 542L904 568L880 631L848 644Q837 689 804 742L841 747Q853 715 916 742L913 779Q955 815 956 876L1001 1062Q1034 1064 1030 1099L1007 1161L1029 1196Q1069 1224 1053 1254L1048 1302L1021 1369Q1003 1420 930 1382L865 1328L866 1470Z";
 export function Portrait() {
-  const root = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLButtonElement>(null);
   const [ink, setInk] = useState(false);
   // SVG images have no srcset. Reuse the source preloaded for this viewport.
   const [drawing] = useState(() =>
@@ -93,7 +93,14 @@ export function Portrait() {
     { scope: root },
   );
   return (
-    <div ref={root} className={"portrait" + (ink ? " show-ink" : "")}>
+    <button
+      type="button"
+      aria-label={p.toggle}
+      aria-pressed={ink}
+      onClick={() => setInk(!ink)}
+      ref={root}
+      className={"portrait" + (ink ? " show-ink" : "")}
+    >
       <svg
         className="face"
         viewBox="-54 36 1412 1412"
@@ -147,14 +154,6 @@ export function Portrait() {
           <use href="#print" className="ink" mask="url(#reveal)" />
         </g>
       </svg>
-      <button className="hint" aria-pressed={ink} onClick={() => setInk(!ink)}>
-        <span className="mouse">{p.hint}</span>
-        <span className="touch">{p.touch}</span>
-        <span className="toggle">{p.toggle}</span>
-        <svg viewBox="0 0 86 40" aria-hidden>
-          <path d="M78 3Q60 40 5 22M17 14 4 22 13 34" />
-        </svg>
-      </button>
-    </div>
+    </button>
   );
 }
