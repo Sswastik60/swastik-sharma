@@ -1,11 +1,16 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { gallery } from "./content";
+import { ImagePreview } from "./ImagePreview";
 import "./Gallery.css";
 
 export function Gallery() {
   const ref = useRef<HTMLElement>(null);
+  const [preview, setPreview] = useState<
+    (typeof gallery.photos)[number] | null
+  >(null);
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -18,25 +23,19 @@ export function Gallery() {
         };
         gsap.fromTo(
           "figure:first-child",
-          { yPercent: 11 },
-          { yPercent: -10, ease: "none", scrollTrigger },
+          { yPercent: 8 },
+          { yPercent: -7, ease: "none", scrollTrigger },
+        );
+        gsap.fromTo(
+          "figure:nth-child(2)",
+          { yPercent: -5 },
+          { yPercent: 6, ease: "none", scrollTrigger },
         );
         gsap.fromTo(
           "figure:last-child",
-          { yPercent: -6 },
-          { yPercent: 12, ease: "none", scrollTrigger },
+          { yPercent: 5 },
+          { yPercent: -4, ease: "none", scrollTrigger },
         );
-        gsap.from(".fan li", {
-          xPercent: 0,
-          rotation: 0,
-          yPercent: 0,
-          scrollTrigger: {
-            trigger: ".fan",
-            start: "top 95%",
-            end: "center 66%",
-            scrub: true,
-          },
-        });
       });
       return () => mm.revert();
     },
@@ -47,26 +46,34 @@ export function Gallery() {
       <h2>{gallery.title}</h2>
       <div className="photos">
         {gallery.photos.map((photo) => (
-          <figure key={photo.url}>
-            <img
-              src={photo.url}
-              alt={photo.alt}
-              width={photo.width}
-              height={photo.height}
-              loading="lazy"
-            />
-            <figcaption>{photo.caption}</figcaption>
+          <figure key={photo.image}>
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => setPreview(photo)}
+            >
+              <img
+                src={photo.image}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                loading="lazy"
+                fetchPriority="low"
+              />
+            </button>
+            <figcaption>{photo.name}</figcaption>
           </figure>
         ))}
       </div>
-      <ul className="fan">
-        {gallery.hobbies.map((hobby, i) => (
-          <li key={i}>
-            {hobby}
-            <span aria-hidden>{["✺", "✦", "✳"][i]}</span>
-          </li>
-        ))}
-      </ul>
+      <AnimatePresence>
+        {preview && (
+          <ImagePreview
+            item={preview}
+            openOriginal
+            close={() => setPreview(null)}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 }

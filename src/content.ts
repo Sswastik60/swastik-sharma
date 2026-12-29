@@ -37,21 +37,27 @@ export const gallery = {
   title: "Beyond the screen",
   photos: [
     {
-      url: "photos/guitar-ink.webp",
-      alt: "Ink drawing of Swastik playing electric guitar",
-      caption: "On stage",
+      image: "photos/cooking-ink.webp",
+      alt: "Ink drawing of Swastik stirring a pan beside bowls of vegetables in the kitchen",
+      name: "In the kitchen",
       width: 941,
       height: 1672,
     },
     {
-      url: "photos/profile-ink.webp",
-      alt: "Side profile of Swastik in glasses and a black overshirt",
-      caption: "In profile",
+      image: "photos/guitar-ink.webp",
+      alt: "Ink drawing of Swastik playing electric guitar",
+      name: "On stage",
+      width: 941,
+      height: 1672,
+    },
+    {
+      image: "photos/sketching-ink.webp",
+      alt: "Ink drawing of Swastik wearing headphones and sketching a bird skeleton at an easel",
+      name: "At the easel",
       width: 1086,
       height: 1448,
     },
   ],
-  hobbies: ["[HOBBY]", "[HOBBY]", "[HOBBY]"],
 };
 export const previewLabels = {
   close: "Close preview",
